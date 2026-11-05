@@ -75,13 +75,14 @@ const options = computed(() => ({
     },
     yaxis: {
         min: 0,
+        decimalsInFloat: 2,
         labels: {
             style: {
                 colors: designTokens.value.muted,
                 fontSize: '11px',
             },
             formatter(value: number) {
-                return `${Math.round(value)}${props.unit ?? ''}`;
+                return `${value.toFixed(2)}${props.unit ?? ''}`;
             },
         },
     },
@@ -102,7 +103,7 @@ const options = computed(() => ({
         theme: 'dark',
         y: {
             formatter(value: number) {
-                return `${value}${props.unit ? ` ${props.unit}` : ''}`;
+                return `${value.toFixed(2)}${props.unit ? ` ${props.unit}` : ''}`;
             },
         },
     },

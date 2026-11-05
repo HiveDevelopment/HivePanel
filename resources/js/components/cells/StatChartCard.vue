@@ -96,6 +96,7 @@ const options = computed(() => ({
         min: 0,
         max: props.max,
         tickAmount: 2,
+        decimalsInFloat: 2,
         labels: {
             style: {
                 colors: designTokens.value.foreground,

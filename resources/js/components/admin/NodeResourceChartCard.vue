@@ -50,7 +50,7 @@ const chartOptions = computed(() => ({
         tooltip: {
             callbacks: {
                 label(context: any) {
-                    return `${context.dataset.label}: ${context.parsed.y}${props.suffix ?? ''}`;
+                    return `${context.dataset.label}: ${Number(context.parsed.y).toFixed(2)}${props.suffix ?? ''}`;
                 },
             },
         },
@@ -68,8 +68,8 @@ const chartOptions = computed(() => ({
         y: {
             ticks: {
                 color: designTokens.value.muted,
-                callback(value: number) {
-                    return `${value}${props.suffix ?? ''}`;
+                callback(value: string | number) {
+                    return `${Number(value).toFixed(2)}${props.suffix ?? ''}`;
                 },
             },
             grid: {
