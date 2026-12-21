@@ -98,6 +98,7 @@ export function serverNavigation(cellId: string | number, game: string | Record<
             item('Mods', url('/minecraft/mods'), Boxes),
             item('Modpacks', url('/minecraft/modpacks'), DownloadCloud),
             item('Pack Builder', url('/minecraft/builder'), SlidersHorizontal),
+            item('Wrapped', url('/wrapped'), Boxes),
         );
     } else if (['discord', 'discord-bot', 'discord_bot'].includes(normalizedGame)) {
         gameTitle = 'Discord Bot';

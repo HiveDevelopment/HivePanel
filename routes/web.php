@@ -34,6 +34,7 @@ use App\Http\Controllers\Cells\CellFirewallController;
 use App\Http\Controllers\Cells\CellImporterController;
 use App\Http\Controllers\Cells\CellInstanceController;
 use App\Http\Controllers\Cells\CellMinecraftController;
+use App\Http\Controllers\Cells\CellWrappedController;
 use App\Http\Controllers\Cells\CellNetworkController;
 use App\Http\Controllers\Cells\CellPasteController;
 use App\Http\Controllers\Cells\CellPlayerController;
@@ -254,6 +255,8 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::post('/{id}/preinstalls/preview', [CellPreinstallController::class, 'preview'])->name('preinstalls.preview')->middleware(['cell.permission:'.CellPermissions::FILES_UPLOAD, 'throttle:20,1']);
         Route::post('/{id}/preinstalls/install', [CellPreinstallController::class, 'install'])->name('preinstalls.install')->middleware('cell.permission:'.CellPermissions::FILES_UPLOAD);
 
+        Route::get('/{id}/wrapped', [CellWrappedController::class, 'index'])->name('wrapped.index');
+        Route::post('/{id}/wrapped', [CellWrappedController::class, 'update'])->middleware('throttle:6,1')->name('wrapped.update');
         Route::get('/{id}/minecraft/catalogue', [CellMinecraftController::class, 'catalogue'])->name('minecraft.catalogue')->middleware('cell.permission:'.CellPermissions::FILES_VIEW);
         Route::get('/{id}/minecraft/status', [CellMinecraftController::class, 'status'])->name('minecraft.status')->middleware('cell.permission:'.CellPermissions::FILES_VIEW);
         Route::post('/{id}/minecraft/preview', [CellMinecraftController::class, 'preview'])->name('minecraft.preview')->middleware(['cell.permission:'.CellPermissions::FILES_VIEW, 'throttle:20,1']);
